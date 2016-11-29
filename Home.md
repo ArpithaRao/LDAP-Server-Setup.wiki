@@ -1,6 +1,6 @@
 Welcome to the LDAP-Server-Setup wiki!
 
-Step 1
+##Step 1
 
 For all the entires in the ldif to get added successfully we need to add olcAccess property to dn:olcDatabase={2}hdb,cn=config. This enables us to modify the database. Therefore download the file olcAcess_property.ldif in /etc/openldap and execute the below command from this directory:
 
@@ -30,7 +30,7 @@ olcAccess: {0}to *
   #{0}to *by dn.base="gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth" writeby * none (which is invalid)
   #So, put an extra space in front of the line continuations:as done above
 
-Step 2
+##Step 2
 
 Import the schema directory_structure.ldif using ldapAdd command or through JXplorer client.
 
@@ -66,7 +66,7 @@ objectclass: organizationalUnit
 objectclass: top
 ou: example
 
-Step 3
+##Step 3
 
 The "ppolicy" module is dynamic, we have to make sure it's included in the list of run-time modules. The default CentOS install does not have any, so make sure to turn on modules, by executing the below ldapadd command from ppolicy_module.ldif location and verify the entry being added:
 
@@ -87,7 +87,7 @@ objectClass: olcModuleList
 cn: Module{0}
 olcModuleLoad: ppolicy
 
-Step 3
+##Step 4
 
 Import the below basic schemas in /etc/openldap/schema by executing below ldapadd commands form this directory and verify the respective entries being added:
 
@@ -111,7 +111,7 @@ SASL SSF: 0
 
 adding new entry "cn=openldap,cn=schema,cn=config"
 
-Step 4
+##Step 5
 
 We have to turn on the overlay for the database(s) to which we want it to apply. Create another dn as mentioned in ppolicy_overlay.ldif, by executing the below ldapadd command from its location and verify the entry being added:
 
@@ -136,7 +136,7 @@ olcPPolicyHashCleartext: TRUE
 olcPPolicyUseLockout: TRUE
 
 
-Step 5
+##Step 6
 
 When open LDAP is installed, some default access permissions are added to LDAP config database. We need to modify the access permissions so that application can perform WRITE operations on LDAP. For this purpose execute the below ldapadd command from permissions.ldif location and verify the entry being added:
 
@@ -152,14 +152,13 @@ modifying entry "olcDatabase={2}hdb,cn=config"
 
 Example content of permissions.ldif is provided below:
 
-#OlcAccess
 dn: olcDatabase={2}hdb,cn=config
 changetype: modify
 replace: olcAccess
 olcAccess: {0} to attrs=userPassword by self write by anonymous auth by dn.exact="cn=Manager,dc=example,dc=com" manage by dn.exact="cn=admin,cn=config" manage by dn.exact="cn=example,ou=example,dc=example,dc=com" write by * none
 olcAccess: {1} to attrs=uid by self write by anonymous auth by dn.exact="cn=Manager,dc=example,dc=com" manage  by dn.exact="cn=admin,cn=config" manage by dn.exact="cn=example,ou=example,dc=example,dc=com" write by * none
 
-Step 6
+##Step 7
 
 Add password policies ldif file pwpolicies.ldif to the directory /etc/openldap executing the below command from the same directory:
 
