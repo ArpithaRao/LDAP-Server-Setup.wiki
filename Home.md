@@ -131,7 +131,7 @@ dn: olcOverlay=ppolicy,olcDatabase={2}hdb,cn=config
 olcOverlay: ppolicy
 objectClass: olcOverlayConfig
 objectClass: olcPPolicyConfig
-olcPPolicyDefault: cn=default,ou=pwpolicies,dc=hp,dc=com
+olcPPolicyDefault: cn=default,ou=pwpolicies,dc=example,dc=com
 olcPPolicyHashCleartext: TRUE
 olcPPolicyUseLockout: TRUE
 
