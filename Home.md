@@ -9,13 +9,13 @@ Welcome to the LDAP-Server-Setup wiki!
 [root@dlp ~]# systemctl start slapd 
 [root@dlp ~]# systemctl enable slapd 
 ##	Set OpenLDAP admin password.
->> generate encrypted password
+
 [root@dlp ~]# slappasswd 
 New password:
 Re-enter new password:
 {SSHA}xxxxxxxxxxxxxxxxxxxxxxxx
 [root@dlp ~]# vi chrootpw.ldif
->> specify the password generated above for "olcRootPW" section
+specify the password generated above for "olcRootPW" section
  dn: olcDatabase={0}config,cn=config
 changetype: modify
 add: olcRootPW
@@ -45,14 +45,13 @@ SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
 SASL SSF: 0
 adding new entry "cn=inetorgperson,cn=schema,cn=config"
 [4]	Set your domain name on LDAP DB.
-# generate directory manager's password
 [root@dlp ~]# slappasswd 
 New password:
 Re-enter new password:
 {SSHA}xxxxxxxxxxxxxxxxxxxxxxxx
 [root@dlp ~]# vi chdomain.ldif
-# replace to your own domain name for "dc=***,dc=***" section
-# specify the password generated above for "olcRootPW" section
+ replace to your own domain name for "dc=***,dc=***" section
+ specify the password generated above for "olcRootPW" section
  dn: olcDatabase={1}monitor,cn=config
 changetype: modify
 replace: olcAccess
@@ -95,7 +94,7 @@ modifying entry "olcDatabase={2}hdb,cn=config"
 modifying entry "olcDatabase={2}hdb,cn=config"
 
 [root@dlp ~]# vi basedomain.ldif
-# replace to your own domain name for "dc=***,dc=***" section
+ replace to your own domain name for "dc=***,dc=***" section
  dn: dc=srv,dc=world
 objectClass: top
 objectClass: dcObject
@@ -125,7 +124,7 @@ adding new entry "cn=Manager,dc=srv,dc=world"
 adding new entry "ou=People,dc=srv,dc=world"
 
 adding new entry "ou=Group,dc=srv,dc=world"
-##	If Firewalld is running, allow LDAP service. LDAP uses 389/TCP.
+	If Firewalld is running, allow LDAP service. LDAP uses 389/TCP.
 [root@dlp ~]# firewall-cmd --add-service=ldap --permanent 
 success
 [root@dlp ~]# firewall-cmd --reload 
